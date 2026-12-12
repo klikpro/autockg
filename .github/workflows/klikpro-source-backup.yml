@@ -1,0 +1,33 @@
+name: Klikpro source snapshot
+on:
+  push:
+    branches: ['backup/source-20261212']
+    paths: ['.github/workflows/klikpro-source-backup.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 97785a9e3feb34d9bfdfdee465e6571a917bc14b
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Archive exact source revision
+        shell: bash
+        run: |
+          git archive --format=zip --prefix=autockg/ --output="$RUNNER_TEMP/autockg-97785a9-source.zip" HEAD
+          cd "$RUNNER_TEMP"
+          sha256sum "autockg-97785a9-source.zip" > "autockg-97785a9-source.sha256"
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > "autockg-97785a9-source.commit.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autockg-97785a9-source-backup
+          path: |
+            ${{ runner.temp }}/autockg-97785a9-source.zip
+            ${{ runner.temp }}/autockg-97785a9-source.sha256
+            ${{ runner.temp }}/autockg-97785a9-source.commit.txt
+          if-no-files-found: error
+          retention-days: 7
