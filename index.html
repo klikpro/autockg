@@ -84,7 +84,7 @@
       <h1>Data CKG menumpuk? Kami bantu input sampai selesai.</h1>
       <p class="lead">Tim KlikPro yang menginput ke Sehat Indonesiaku. Setelah selesai, Anda menerima laporan nama per nama: siapa yang berhasil diinput, siapa yang sudah pernah diperiksa, dan siapa yang datanya belum bisa dipakai. Bayar sesuai hasil, di akhir setelah laporan diterima.</p>
       <div class="actions"><a class="btn" href="/?pesan">Pesan Jasa Input CKG</a><a class="btn secondary" href="https://wa.me/6281212676779?text=Halo%20KlikPro%2C%20saya%20ingin%20bertanya%20tentang%20jasa%20input%20CKG." target="_blank" rel="noopener noreferrer">Tanya dulu via WhatsApp</a></div>
-      <p class="hero-note">Cukup sebutkan jumlah pasien saat bertanya. Jangan kirim data pasien, kata sandi, atau OTP lewat WhatsApp. Masukkan kata sandi hanya di layanan resmi SATUSEHAT.</p>
+      <p class="hero-note">Cukup sebutkan jumlah pasien saat bertanya. Jangan kirim data pasien, kata sandi, atau OTP lewat WhatsApp. Masukkan kata sandi hanya di layanan resmi SATUSEHAT. KlikPro tidak meminta OTP.</p>
     </div><div class="report-paper" aria-label="Contoh laporan hasil input CKG">
       <div class="paper-head"><div><div class="paper-title">Laporan Hasil Input CKG</div><div class="paper-sub">Contoh format laporan per pasien</div></div><div class="paper-stamp">CONTOH</div></div>
       <p class="sample-label">Contoh laporan</p><table><thead><tr><th>Nama pasien</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>
@@ -118,7 +118,7 @@
     <section class="faq-section" id="faq"><div class="wrap"><div class="section-head"><p class="eyebrow">Pertanyaan umum</p><h2>Yang sering ditanyakan.</h2></div><div class="faq">
       <details><summary>Apakah hasil pemeriksaan wajib dikirim?</summary><p>Tidak wajib. Cukup kirim data pasiennya saja. Kalau hasil pemeriksaan seperti berat badan, tinggi badan, lingkar perut, tekanan darah, atau gula darah sudah ada, boleh sekalian dikirim dan akan diinput sesuai data yang diberikan.</p></details>
       <details><summary>Berapa lama pengerjaannya?</summary><p>Sebagai gambaran, siapkan sekitar 1–3 hari kerja setelah data dan akses siap. Waktunya bisa lebih lama jika pasien banyak, antrean panjang, atau sistem CKG sedang bermasalah. Kami beri perkiraan sebelum mulai.</p></details>
-      <details id="akses"><summary>Bagaimana cara memberikan akses akun CKG dengan aman?</summary><p>Minta admin Puskesmas mengatur akses sementara khusus input jika tersedia dan diizinkan. Jangan bagikan kata sandi atau OTP. Jika akses tersebut tidak tersedia, konsultasikan dulu dengan admin Puskesmas. Cabut akses segera setelah pekerjaan selesai.</p></details>
+      <details id="akses"><summary>Bagaimana cara memberikan akses akun CKG dengan aman?</summary><p>Minta admin Puskesmas mengatur akses sementara khusus input jika tersedia dan diizinkan. Masukkan kata sandi hanya di layanan resmi SATUSEHAT. KlikPro tidak meminta kata sandi atau OTP lewat formulir maupun WhatsApp. Jika akses tersebut tidak tersedia, konsultasikan dulu dengan admin Puskesmas. Setelah selesai, cabut akses sementara dan ganti kata sandi akun yang digunakan.</p></details>
       <details><summary>Kapan dan bagaimana cara membayar?</summary><p>Bayar di akhir setelah Anda menerima laporan. Total tagihan dan cara pembayaran dikonfirmasi lewat WhatsApp resmi KlikPro di <a href="https://wa.me/6281212676779">0812-1267-6779</a>.</p></details>
       <details><summary>Berapa biaya koreksi hasil input?</summary><p>Biaya koreksi hasil input dikonfirmasi lewat WhatsApp resmi KlikPro sebelum perbaikan dimulai. Cukup sebutkan nomor baris yang perlu dicek. Jangan kirim data pasien lewat WhatsApp.</p></details>
       <details><summary>Kenapa data tidak valid tetap dikenakan Rp200?</summary><p>Rp200 per pasien merupakan biaya pengecekan data, termasuk untuk data tidak valid atau pasien yang ternyata sudah pernah diperiksa.</p></details>
@@ -181,11 +181,12 @@
 <div class="field" id="fileBox"><label for="book">File .xlsx hingga 3 MB</label><input type="file" id="book" accept=".xlsx"></div>
 <div class="field" id="linkBox" hidden><label for="sheet">Tautan Google Sheets dengan akses terbatas</label><input type="url" id="sheet" placeholder="https://docs.google.com/spreadsheets/d/…"></div>
 <div class="field" id="codeBox" hidden><label for="ticket">Kode pesanan dari KlikPro</label><input id="ticket" maxlength="36" placeholder="Bukan OTP SATUSEHAT"></div></fieldset>
-<p id="explain">Tombol ini membuka draf WhatsApp berisi nama, nomor WhatsApp, dan email kontak Anda. Periksa lalu kirim ke admin untuk memulai pesanan. Pesanan belum tercatat otomatis.</p>
+<p id="explain">Tombol ini membuka draf WhatsApp berisi nama, nomor WhatsApp, email kontak, dan pernyataan persetujuan Anda. Periksa lalu kirim ke admin untuk memulai pesanan. Pesanan belum tercatat otomatis.</p>
+<label style="display:flex;gap:12px;align-items:flex-start;margin:20px 0;font-size:.94rem"><input style="flex:none;width:19px;height:19px;accent-color:var(--teal)" type="checkbox" id="consent" required><span>Saya berwenang mewakili Puskesmas dan menyetujui KlikPro memproses data pasien serta menggunakan akses terbatas yang diberikan Puskesmas hanya untuk input CKG pesanan ini.</span></label>
 <button type="submit" class="btn" id="sendOrder" disabled>Lanjut ke WhatsApp →</button><p id="feedback" role="status"></p>
 </form></div>
 <aside><div class="template-box"><h3>Bayar di akhir</h3><p>Setelah laporan hasil diterima.</p><div class="rate-row"><span>Selesai diinput</span><strong>Rp1.000</strong></div><div class="rate-row"><span>Tidak valid atau sudah diperiksa</span><strong>Rp200</strong></div><p class="small">Tarif per pasien. Perkiraan 1–3 hari kerja setelah data dan akses siap, tergantung antrean dan jumlah pasien.</p></div>
-<div class="access-note"><b>Jaga akses akun</b><p>Masukkan kata sandi hanya di layanan resmi SATUSEHAT. Jangan berikan kata sandi atau OTP kepada siapa pun, termasuk admin KlikPro. Minta admin Puskesmas mengatur akses khusus jika diizinkan.</p></div></aside></div></main></template>
+<div class="access-note"><b>Jaga akses akun</b><p>Masukkan kata sandi hanya di layanan resmi SATUSEHAT. Jangan berikan kata sandi atau OTP kepada siapa pun, termasuk admin KlikPro. Minta admin Puskesmas mengatur akses khusus jika diizinkan. Setelah pekerjaan selesai, cabut akses sementara dan ganti kata sandi akun yang digunakan.</p></div></aside></div></main></template>
 <script>
 if(new URLSearchParams(location.search).has('pesan')){
   document.documentElement.classList.add('ordering');
@@ -209,15 +210,16 @@ if(new URLSearchParams(location.search).has('pesan')){
   }
   form.onsubmit=async e=>{
     e.preventDefault();
+    if(!el("consent").checked){el("feedback").textContent="Persetujuan diperlukan sebelum melanjutkan.";return;}
     const name=el('client').value.trim(),phone=el('phone').value,email=el('mail').value.trim();
-    if(!/^[\p{L}\p{M} .,'’\u002D]{2,80}$/u.test(name)){el('feedback').textContent='Periksa kembali nama pemesan.';return}
+    if(!/^[\p{L}][\p{L}\p{M} .,'’\u002D]{1,79}$/u.test(name)){el('feedback').textContent='Periksa kembali nama pemesan.';return}
     if(!active){
-      const msg=['Halo KlikPro, saya ingin memesan Jasa Input CKG.','Nama: '+name,'WhatsApp: '+phone,'Email: '+email,'Mohon panduan penyerahan data secara privat.'].join('\n');
+      const msg=['Halo KlikPro, saya ingin memesan Jasa Input CKG.','Nama: '+name,'WhatsApp: '+phone,'Email: '+email,'Saya menyetujui pemrosesan data dan akses terbatas untuk input CKG sesuai formulir.','Mohon panduan penyerahan data secara privat.'].join('\n');
       location.assign('https://wa.me/6281212676779?text='+encodeURIComponent(msg));return;
     }
     submit.disabled=true;
     try{
-      const payload={name,phone,email,ticket:el('ticket').value.trim()};
+      const payload={name,phone,email,consent:'CKG-1',ticket:el('ticket').value.trim()};
       if(form.elements.mode.value==='file'){
         const file=el('book').files[0];
         if(!file||file.size>3145728||!file.size||!/[.]xlsx$/i.test(file.name))throw Error();
