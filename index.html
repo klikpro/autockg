@@ -5,9 +5,9 @@
 (function () {
   if (!window.Sentry) return;
   const SENSITIVE_FIELD = /^(?:e-?mail|password|pass|token|access_?token|refresh_?token|authorization|cookie|set-cookie|pin|nik|secret|credential|credentials|form|input|payload|body)$/i;
-  const SENSITIVE_LABEL = /\\b(email|e-mail|password|passwd|token|access[_ -]?token|refresh[_ -]?token|authorization|bearer|pin|nik)\\b\\s*[:=]\\s*[^\\s,;&]+/gi;
-  const EMAIL_VALUE = /\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b/gi;
-  const NIK_VALUE = /\\b\\d{16}\\b/g;
+  const SENSITIVE_LABEL = /\b(email|e-mail|password|passwd|token|access[_ -]?token|refresh[_ -]?token|authorization|bearer|pin|nik)\b\s*[:=]\s*[^\s,;&]+/gi;
+  const EMAIL_VALUE = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
+  const NIK_VALUE = /\b\d{16}\b/g;
 
   function scrubSensitiveString(value) {
     return value
